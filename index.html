@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas Web Design Project Ujian Mid Semester</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #ccc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color: #2d5e1e;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    nav {
+        background-color: #333;
+        overflow: hidden;
+    }
+
+    nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li {
+        float: left;
+    }
+
+    nav ul li a {
+        display: block;
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+    }
+
+    nav ul li a:hover {
+        background-color: #111;
+    }
+
+    .container {
+        display: flex;
+        background-color: #eee;
+        padding: 20px;
+        flex: 1;
+    }
+
+    main {
+        flex: 3;
+        background-color: white;
+        padding: 20px;
+        margin-right: 20px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    aside {
+        flex: 1;
+        background-color: #d3d3d3;
+        padding: 20px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    table, th, td {
+        border: 1px solid #555;
+    }
+
+    th {
+        background-color: #d9b8a3;
+        text-align: left;
+        padding: 8px;
+    }
+
+    td {
+        padding: 8px;
+    }
+
+    fieldset {
+        border: 1px solid #333;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    button {
+        background-color: #2d5e1e;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #1e4415;
+    }
+
+    @keyframes slideInSidebar {
+      from {
+        transform: translateX(200px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .sidebar {
+      animation: slideInSidebar 1s ease-out;
+      transition: all 0.5s ease;
+    }
+
+    .sidebar:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+        text-align: center;
+        background-color: #2d5e1e;
+        color: white;
+        padding: 10px;
+        margin-top: auto;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KELAS WEB DESIGN PROJECT UJIAN MID SEMESTER</h1>
+        <p>Memuat gabungan antara HTML dan CSS</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <main>
+            <h2>Konten Utama</h2>
+            <p>Selamat datang di website untuk belajar Web Design dimana gabungan antara HTML dan CSS.</p>
+
+            <img src="univ.jpg" alt="Universitas Klabat" width="100%">
+
+            <h3>Tabel Data</h3>
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Kota</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Sheril</td>
+                    <td>Bandung</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Tiara</td>
+                    <td>Jakarta</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Neisen</td>
+                    <td>Ternate</td>
+                </tr>
+            </table>
+
+            <h3>Formulir</h3>
+            <fieldset>
+                <legend>Formulir Pendaftaran</legend>
+                <form>
+                    <label for="nama">Nama:</label><br>
+                    <input type="text" id="nama" name="nama"><br><br>
+
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email"><br><br>
+
+                    <label for="kota">Pilih Kota:</label><br>
+                    <select id="kota" name="kota">
+                        <option>Jakarta</option>
+                        <option>Bandung</option>
+                        <option>Manado</option>
+                    </select><br><br>
+
+                    <input onclick="ubahTeks()" type="checkbox" id="setuju" name="setuju">
+                    <label for="setuju">Saya setuju dengan syarat dan ketentuan</label><br><br>
+
+                    <button onclick="konfirmasi()" type="button">Kirim</button>
+                </form>
+            </fieldset>
+        </main>
+
+        <aside class="sidebar">
+            <h3>Tentang Website</h3>
+            <p>Website ini adalah contoh latihan HTML + CSS responsif sederhana dengan animasi.</p>
+            <h4>Menu Sidebar</h4>
+            <ul>
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#">Tentang</a></li>
+                <li><a href="#">Kontak</a></li>
+                <li><a href="#">Formulir</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2025 Website Latihan</p>
+    </footer>
+
+    <script>
+        function ubahTeks() {
+            alert("Pastikan semua bagian telah terisi");
+        }
+
+        function konfirmasi() {
+            var jawaban = confirm("Apakah Anda yakin akan menekan tombol ini?");
+            if (jawaban) {
+                alert("Data berhasil dikirim");
+            } else {
+                alert("Data tidak berhasil dikirim");
+            }
+        }
+    </script>
+</body>
+</html>
